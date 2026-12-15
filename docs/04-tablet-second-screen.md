@@ -8,8 +8,13 @@ Use a secondary Android device as a second screen by connecting a VNC client to 
 * **Command:**
 
 ```text
-Install a VNC viewer app (AVNC is recommended).
+Install a VNC viewer app. AVNC is a good option: https://github.com/gujjwal00/avnc
 ```
+
+* **Links (AVNC):**
+
+[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.gaurav.avnc/)
+[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Play Store" height="80">](https://play.google.com/store/apps/details?id=com.gaurav.avnc)
 
 * **Expected result:** The VNC viewer installs and opens on the secondary device.
 * **If it fails:** See [07 - Troubleshooting](07-troubleshooting.md#known-weakness-fast-mouse-lag-and-missing-working-stop-debiansh--unverified-fixes).

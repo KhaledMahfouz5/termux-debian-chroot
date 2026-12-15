@@ -23,6 +23,13 @@ This guide documents a way to run a Debian `chroot` environment on a rooted Andr
 | Secondary VNC client | AVNC (or any VNC viewer) | Connects to `<phone-IP>:5902` (display `:2`) |
 | Input forwarding tools | `python3-evdev` and `xdotool` | Used by `scripts/forward-to-d2.py` |
 
+## VNC Viewer
+
+This guide uses [AVNC](https://github.com/gujjwal00/avnc) as the VNC viewer example (any VNC viewer should work).
+
+[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.gaurav.avnc/)
+[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Play Store" height="80">](https://play.google.com/store/apps/details?id=com.gaurav.avnc)
+
 ## Known Limitations
 
 * **No true single-server extended desktop with `xrandr --right-of`:** `Xtigervnc` exposes a single output (`VNC-0`) per server instance. Display `:1` and display `:2` are two separate X servers rather than two monitor outputs on one unified desktop. A true single extended desktop would require an approach such as `Xorg` with `xf86-video-dummy` or a similar setup.
