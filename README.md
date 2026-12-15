@@ -37,7 +37,7 @@ This guide uses [AVNC](https://github.com/gujjwal00/avnc) as the VNC viewer exam
 
 ## Quick Start
 
-1. Prepare a rooted Android phone with Termux installed and a Debian rootfs at `/data/local/debian-chroot` (see `docs/01-prerequisites.md` and `docs/02-chroot-setup.md`).
+1. Prepare a rooted Android phone with Termux installed and a Debian rootfs at `/data/local/debian-chroot`. Download a rootfs from the [Linux Containers image index](https://images.linuxcontainers.org/images/debian/bookworm/arm64/default/) (pick the newest date folder, since there is no stable `current` URL), then extract it (see `docs/01-prerequisites.md` and `docs/02-chroot-setup.md`).
 2. Copy `scripts/start-debian.sh` to `~/start-debian.sh` in Termux and make it executable with `chmod +x ~/start-debian.sh`.
 3. Run `~/start-debian.sh` in Termux to remount `/data` with `suid`, set up bind mounts, and enter the Debian `chroot`.
 4. Inside Debian, configure XFCE and TigerVNC with your VNC password (see `docs/03-vnc-desktop.md`).
