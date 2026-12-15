@@ -4,8 +4,8 @@
 
 * **Symptom / exact error:** `xrandr` shows `Screen 0: minimum 32 x 32, current 2304 x 720, maximum 32768 x 32768` and only `VNC-0 connected 1280x720+0+0 0mm x 0mm`, so `xrandr --right-of` cannot create a real second monitor.
 * **Cause:** `Xtigervnc` exposes one `VNC-0` output per X server instance, and `:1` and `:2` are separate X servers. A true single extended desktop would require `Xorg` with `xf86-video-dummy` or a similar approach.
-* **Fix:** Use `scripts/vnc-dual-init.sh` to run `:1` (`1280x720`) for AVNC on the phone and `:2` (`1024x600`) for bVNC on the tablet, and launch apps on `:2` with `scripts/on-tab` (`DISPLAY=:2`).
-* **Verification:** `on-tab xfce4-terminal` opens a window on display `:2` on the tablet.
+* **Fix:** Use `scripts/vnc-dual-init.sh` to run `:1` (`1280x720`) for AVNC on the phone and `:2` (`1024x600`) for the secondary device, and launch apps on `:2` with `scripts/on-tab` (`DISPLAY=:2`).
+* **Verification:** `on-tab xfce4-terminal` opens a window on display `:2` on the secondary device.
 
 ## Problem 2: `sudo: effective uid is not 0, is /usr/bin/sudo on a file system with the 'nosuid' option set...`
 

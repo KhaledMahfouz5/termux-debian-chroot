@@ -7,7 +7,7 @@ This project documents how I built a Debian `chroot` environment on a rooted And
 * Run a Debian `chroot` from a rooted Android phone via Termux (`~/start-debian.sh`) with `/data` remounted with `suid` so `sudo` can work.
 * Run an XFCE desktop over TigerVNC inside the Debian `chroot`.
 * View display `:1` (`1280x720`, port `5901`) on the phone using AVNC.
-* View display `:2` (`1024x600`, port `5902`) on a legacy tablet using bVNC Free (I used Android 4.4.4 KitKat).
+* View display `:2` (`1024x600`, port `5902`) on a secondary Android device using AVNC.
 * Forward USB-OTG keyboard and mouse input (including Shift, Ctrl, Alt, and Super) from the phone to display `:2` while grabbing the input devices so display `:1` does not receive those inputs while `scripts/forward-to-d2.py` is running.
 * Route Debian audio over TCP to a PulseAudio server running in Termux (`127.0.0.1:4713`).
 
@@ -36,7 +36,7 @@ This project documents how I built a Debian `chroot` environment on a rooted And
 4. Inside Debian, configure XFCE and TigerVNC with your VNC password (see `docs/03-vnc-desktop.md`).
 5. Copy `scripts/vnc-dual-init.sh` and `scripts/on-tab` into `/usr/local/bin/` inside Debian and run `/usr/local/bin/vnc-dual-init.sh` to start `:1` (`1280x720`, `127.0.0.1:5901`) and `:2` (`1024x600`, `<phone-IP>:5902`).
 6. Connect AVNC on the phone to `127.0.0.1:5901` for display `:1`.
-7. Connect bVNC Free on the tablet to `<phone-IP>:5902` for display `:2` with 16-bit color, 1:1 scaling, View Only, Immersive Mode, and Keep Screen Awake (see `docs/04-tablet-second-screen.md`).
+7. Connect AVNC on the secondary device to `<phone-IP>:5902` for display `:2` (see `docs/04-tablet-second-screen.md`).
 8. Install `python3-evdev` and `xdotool` inside Debian and copy `scripts/forward-to-d2.py` to `/usr/local/bin/forward-to-d2.py`.
 9. Plug your keyboard and mouse into the phone (OTG) and run `forward-to-d2.py` (see `docs/06-input-forwarding.md` and `docs/07-troubleshooting.md` for `sudo` and `XAUTHORITY` details).
 10. Stop forwarding from the Termux tty with `pkill -TERM -f forward-to-d2.py` (or `su -c 'pkill -TERM -f forward-to-d2.py'`), or unplug the input devices / kill Termux / reboot if needed.
@@ -59,11 +59,3 @@ This project documents how I built a Debian `chroot` environment on a rooted And
 * **Exclusive input grab (`dev.grab()`):** While `forward-to-d2.py` runs, it grabs keyboard and mouse input devices so display `:1` does not receive them. Always keep a way to regain control: stop it from the Termux tty with `pkill -TERM -f forward-to-d2.py` (or `su -c 'pkill -TERM -f forward-to-d2.py'`), unplug the USB keyboard/mouse, kill Termux, or reboot the phone in the worst case.
 * **Root risks:** Root access on Android and root inside a `chroot` can affect system stability, permissions, and security. Double-check `mount`, `rm`, and `kill` commands before running them.
 
-## APK Link Sources
-
-* [bVNC Free v5.9.4 APK - GitHub release (primary download)][bVNC-apk]
-* [bVNC Free v5.9.4 APK - APKMirror (fallback mirror)][bVNC-apkmirror]
-
-[bVNC-apk]: https://github.com/iiordanov/remote-desktop-clients/releases/download/RELEASE-v5.9.4/freebVNC-v5.9.4_0-final.apk
-[bVNC-apkmirror]: https://www.apkmirror.com/wp-content/themes/APKMirror/download.php?id=3958673&key=612a0b52176cfe0fd8333d33f601cb772073bc12
-[bVNC-repo]: https://github.com/iiordanov/remote-desktop-clients

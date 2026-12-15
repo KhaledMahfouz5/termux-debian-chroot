@@ -1,6 +1,6 @@
 # 05 - Dual Display and `xrandr`
 
-In this setup, display `:1` (`1280x720` on `127.0.0.1:5901`) is used for AVNC on the phone and display `:2` (`1024x600` on `<phone-IP>:5902`) is used for bVNC on the tablet.
+In this setup, display `:1` (`1280x720` on `127.0.0.1:5901`) is used for AVNC on the phone and display `:2` (`1024x600` on `<phone-IP>:5902`) is used for AVNC on the secondary device.
 
 Why we do not get a true single extended desktop via `xrandr --right-of`: `Xtigervnc` exposes only a single output (`VNC-0`) per server instance, and `:1` and `:2` are two separate X servers. A true single extended desktop across two screens on one X server would require an approach such as `Xorg` with `xf86-video-dummy` or a similar setup.
 
@@ -39,5 +39,5 @@ chmod +x /usr/local/bin/vnc-dual-init.sh /usr/local/bin/on-tab
 on-tab xfce4-terminal
 ```
 
-* **Expected result:** A terminal window opens on display `:2` (the tablet's bVNC screen).
+* **Expected result:** A terminal window opens on display `:2` (the secondary device's screen).
 * **If it fails:** See [07 - Troubleshooting](07-troubleshooting.md#problem-1-xrandr-shows-only-one-output-vnc-0-on-xtigervnc).
