@@ -1,0 +1,10 @@
+# Local logs and temporary artifacts
+*.log
+/tmp/
+.DS_Store
+Thumbs.db
+
+# Local environment or editor backups
+*~
+*.swp
+*.swo
