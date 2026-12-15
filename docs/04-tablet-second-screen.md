@@ -1,6 +1,6 @@
-# 04 - Tablet Second Screen
+# 04 - Secondary Device Screen
 
-Use a secondary Android device as a second screen by connecting a VNC client to display `:2` (`<phone-IP>:5902`). This setup was tested with a Samsung Galaxy Tab 2 3G (`GT-P3100`, `espresso3g`, `1024x600`, Android 4.4.4, OmniROM), but any Android device with a VNC client should work.
+Use a secondary Android device as a second screen by connecting a VNC client to display `:2` (`<phone-IP>:5902`). Any Android device with a VNC viewer should work.
 
 ## Step 1: Install a VNC Viewer on the Secondary Device
 
@@ -38,14 +38,14 @@ Connect to <phone-IP> on port 5902 with <your-vnc-password>.
 * **Expected result:** Display `:2` appears on the secondary device (1024x600 in this setup).
 * **If it fails:** See [07 - Troubleshooting](07-troubleshooting.md#problem-1-xrandr-shows-only-one-output-vnc-0-on-xtigervnc).
 
-## Step 4: Powering the Tablet Safely with a 10,000 mAh Power Bank
+## Step 4: Powering the Secondary Device Safely
 
-* **WHERE:** Tablet and 5V power bank.
+* **WHERE:** Secondary device and power source.
 * **Command:**
 
 ```text
-Inspect the tablet for battery bulging before connecting a 5V 10,000 mAh power bank; avoid leaving an aging battery unattended at 100% charge.
+If the secondary device uses an old or worn battery, inspect it for swelling before leaving it on charge. Avoid leaving aging batteries unattended at 100% charge.
 ```
 
-* **Expected result:** The tablet receives 5V power without overheating or battery swelling.
+* **Expected result:** The secondary device stays powered without overheating or battery swelling.
 * **If it fails:** See [07 - Troubleshooting](07-troubleshooting.md#known-weakness-fast-mouse-lag-and-missing-working-stop-debiansh--unverified-fixes).

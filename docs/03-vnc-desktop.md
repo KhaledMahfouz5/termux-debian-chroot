@@ -4,7 +4,7 @@ We use XFCE and TigerVNC (`vncserver` / `Xtigervnc`) inside the Debian `chroot`,
 
 ## Step 1: Configure VNC Password and Desktop Startup
 
-* **WHERE:** Debian root or Debian user (`khaled`).
+* **WHERE:** Debian root or your Debian user.
 * **Command:**
 
 ```bash
@@ -16,7 +16,7 @@ vncpasswd
 
 ## Step 2: Start Display `:1` for AVNC on the Phone
 
-* **WHERE:** Debian root or Debian user (`khaled`).
+* **WHERE:** Debian root or your Debian user.
 * **Command:**
 
 ```bash

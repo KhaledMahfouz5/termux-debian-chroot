@@ -47,19 +47,19 @@ chmod +x ~/start-debian.sh
 * **Expected result:** The shell enters the Debian `chroot` with a `root@localhost:~#` prompt (possibly accompanied by the harmless job-control warning).
 * **If it fails:** See [07 - Troubleshooting](07-troubleshooting.md#problem-4-bash-cannot-set-terminal-process-group-no-job-control-in-this-shell).
 
-## Step 3: Enable `sudo` for Your User (e.g., `khaled`)
+## Step 3: Enable `sudo` for Your User
 
 * **WHERE:** Debian root (`root@localhost:~#`).
 * **Command:**
 
 ```bash
 chmod 4755 /usr/bin/sudo
-echo "khaled ALL=(ALL:ALL) NOPASSWD:ALL" > /etc/sudoers.d/khaled
-chmod 0440 /etc/sudoers.d/khaled
+echo "<your-user> ALL=(ALL:ALL) NOPASSWD:ALL" > /etc/sudoers.d/<your-user>
+chmod 0440 /etc/sudoers.d/<your-user>
 visudo -c
 ```
 
-* **Expected result:** `visudo -c` reports that `/etc/sudoers` and `/etc/sudoers.d/khaled` are parsed OK. Change `khaled` if your Debian username differs.
+* **Expected result:** `visudo -c` reports that `/etc/sudoers` and `/etc/sudoers.d/<your-user>` are parsed OK. Replace `<your-user>` with your Debian username.
 * **If it fails:** See [07 - Troubleshooting](07-troubleshooting.md#problem-2-sudo-effective-uid-is-not-0-is-usrbinsudo-on-a-file-system-with-the-nosuid-option-set) and [07 - Troubleshooting](07-troubleshooting.md#problem-3-sudo-a-terminal-is-required-to-read-the-password).
 
 ## Step 4: Logout and Chroot Teardown Scripts (TODO)

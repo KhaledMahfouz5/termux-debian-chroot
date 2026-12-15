@@ -1,6 +1,6 @@
 # Termux Chroot Dual-VNC Setup
 
-This project documents how I built a Debian `chroot` environment on a rooted Android phone and extended it with a second VNC display on an older Android tablet, using one USB-OTG keyboard and mouse plugged into the phone to drive display `:2` while the forwarder script runs.
+This guide documents a way to run a Debian `chroot` environment on a rooted Android phone and extend it with a second VNC display on another Android device, using one USB-OTG keyboard and mouse plugged into the phone to drive display `:2` while the forwarder script runs.
 
 ## Features
 
@@ -13,14 +13,14 @@ This project documents how I built a Debian `chroot` environment on a rooted And
 
 ## Hardware and Software Requirements
 
-| Component | Requirement in This Setup | Notes |
+| Component | Requirement | Notes |
 | --- | --- | --- |
-| Primary host device | Rooted Android phone with Termux | Tested on Xiaomi `tucana` Using Lineageos Custom ROM |
+| Primary host device | Rooted Android phone with Termux | Any rooted Android device with Termux should work |
 | Linux environment | Debian `chroot` at `/data/local/debian-chroot` | Entered with `su -c` and bind mounts |
 | Desktop and VNC server | XFCE and TigerVNC (`Xtigervnc` / `vncserver`) | Runs inside Debian `chroot` |
-| Phone VNC client | AVNC | Connects to `127.0.0.1:5901` (display `:1`) |
-| Secondary display device (optional) | Legacy Android tablet | Tested on Samsung Galaxy Tab 2 3G (`GT-P3100`, `espresso3g`) | Any Legacy Android device should work
-| Tablet VNC client | AVNC | Connects to `<phone-IP>:5902` (display `:2`) |
+| Phone VNC client | AVNC (or any VNC viewer) | Connects to `127.0.0.1:5901` (display `:1`) |
+| Secondary display device (optional) | Another Android device | Any Android device with a VNC viewer should work |
+| Secondary VNC client | AVNC (or any VNC viewer) | Connects to `<phone-IP>:5902` (display `:2`) |
 | Input forwarding tools | `python3-evdev` and `xdotool` | Used by `scripts/forward-to-d2.py` |
 
 ## Known Limitations
@@ -30,7 +30,7 @@ This project documents how I built a Debian `chroot` environment on a rooted And
 
 ## Quick Start
 
-1. Prepare a rooted Android phone (Lineageos is preferred) with Termux installed and a Debian rootfs at `/data/local/debian-chroot` (see `docs/01-prerequisites.md` and `docs/02-chroot-setup.md`).
+1. Prepare a rooted Android phone with Termux installed and a Debian rootfs at `/data/local/debian-chroot` (see `docs/01-prerequisites.md` and `docs/02-chroot-setup.md`).
 2. Copy `scripts/start-debian.sh` to `~/start-debian.sh` in Termux and make it executable with `chmod +x ~/start-debian.sh`.
 3. Run `~/start-debian.sh` in Termux to remount `/data` with `suid`, set up bind mounts, and enter the Debian `chroot`.
 4. Inside Debian, configure XFCE and TigerVNC with your VNC password (see `docs/03-vnc-desktop.md`).
@@ -46,7 +46,7 @@ This project documents how I built a Debian `chroot` environment on a rooted And
 * [01 - Prerequisites](docs/01-prerequisites.md)
 * [02 - Chroot Setup](docs/02-chroot-setup.md)
 * [03 - VNC Desktop](docs/03-vnc-desktop.md)
-* [04 - Tablet Second Screen](docs/04-tablet-second-screen.md)
+* [04 - Secondary Device Screen](docs/04-tablet-second-screen.md)
 * [05 - Dual Display and `xrandr`](docs/05-dual-display.md)
 * [06 - Input Forwarding](docs/06-input-forwarding.md)
 * [07 - Troubleshooting](docs/07-troubleshooting.md)

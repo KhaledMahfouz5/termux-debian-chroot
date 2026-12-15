@@ -1,6 +1,6 @@
 # 01 - Prerequisites
 
-This guide assumes a rooted Android phone running Termux, a Debian rootfs placed at `/data/local/debian-chroot`, an optional second Android screen (such as an older tablet), and a USB-OTG keyboard and mouse.
+This guide assumes a rooted Android device running Termux, a Debian rootfs placed at `/data/local/debian-chroot`, an optional second Android device for a second screen, and a USB-OTG keyboard and mouse.
 
 ## Step 1: Verify Root Access in Termux
 

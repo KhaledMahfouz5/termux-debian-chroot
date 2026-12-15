@@ -24,8 +24,10 @@ chmod +x /usr/local/bin/forward-to-d2.py
 * **Command:**
 
 ```bash
-sudo DISPLAY=:2 XAUTHORITY=/home/khaled/.Xauthority python3 /usr/local/bin/forward-to-d2.py
+sudo DISPLAY=:2 XAUTHORITY=/home/<your-user>/.Xauthority python3 /usr/local/bin/forward-to-d2.py
 ```
+
+* **Note:** Replace `<your-user>` with the Debian user that owns the VNC session (or point `XAUTHORITY` to that user's Xauthority file).
 
 * **Expected result:** UNVERIFIED - please report back. In the chat, running `forward-to-d2.py` with `sudo` without extra X11 auth produced `Invalid MIT-MAGIC-COOKIE-1 key` / `Error: Can't open display: (null)` / `Failed creating new xdo instance`, and the `xhost` + `XAUTHORITY` fix was proposed but not confirmed working.
 * **If it fails:** See [07 - Troubleshooting](07-troubleshooting.md#problem-6-running-forward-to-d2py-with-sudo-produces-invalid-mit-magic-cookie-1-key).

@@ -20,7 +20,7 @@ chmod +x /usr/local/bin/vnc-dual-init.sh /usr/local/bin/on-tab
 
 ## Step 2: Run `/usr/local/bin/vnc-dual-init.sh`
 
-* **WHERE:** Debian root or Debian user (`khaled`).
+* **WHERE:** Debian root or your Debian user.
 * **Command:**
 
 ```bash
