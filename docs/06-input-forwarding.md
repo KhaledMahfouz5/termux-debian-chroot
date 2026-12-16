@@ -1,18 +1,26 @@
 # 06 - Input Forwarding
 
-`scripts/forward-to-d2.py` uses Python `evdev` and `xdotool` to grab keyboard and relative mouse devices (such as USB-OTG devices plugged into the phone) and forward events (including Shift, Ctrl, Alt, and Super, with `keydown` and `keyup` and a `finally` block that ungrabs) to display `:2` while running, keeping input off display `:1`.
+`scripts/debian-chroot/forward-to-d2.py` uses Python `evdev` and `xdotool` to grab keyboard and relative mouse devices (such as USB-OTG devices plugged into the phone) and forward events (including Shift, Ctrl, Alt, and Super, with `keydown` and `keyup` and a `finally` block that ungrabs) to display `:2` while running, keeping input off display `:1`.
 
 Known weakness: because the script runs one `xdotool` subprocess per event, fast mouse movement can lag.
 
-## Step 1: Install `python3-evdev` and `xdotool` and Copy `forward-to-d2.py`
+## Step 1: Install `python3-evdev`, `xdotool`, and `forward-to-d2.py`
+
+* **WHERE:** Termux on the phone.
+* **Command:**
+
+```bash
+REPO="$HOME/termux-debian-chroot"
+su -c "install -m 755 $REPO/scripts/debian-chroot/forward-to-d2.py /data/local/debian-chroot/usr/local/bin/forward-to-d2.py"
+```
+
+Then, inside Debian:
 
 * **WHERE:** Debian root (`root@localhost:~#`).
 * **Command:**
 
 ```bash
 apt update && apt install -y python3-evdev xdotool
-cp /mnt/downloads/forward-to-d2.py /usr/local/bin/forward-to-d2.py
-chmod +x /usr/local/bin/forward-to-d2.py
 ```
 
 * **Expected result:** `python3-evdev` and `xdotool` are installed and `/usr/local/bin/forward-to-d2.py` is executable.

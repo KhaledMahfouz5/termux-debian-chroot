@@ -8,7 +8,7 @@ This guide documents a way to run a Debian `chroot` environment on a rooted Andr
 * Run an XFCE desktop over TigerVNC inside the Debian `chroot`.
 * View display `:1` (`1280x720`, port `5901`) on the phone using AVNC.
 * View display `:2` (`1024x600`, port `5902`) on a secondary Android device using AVNC.
-* Forward USB-OTG keyboard and mouse input (including Shift, Ctrl, Alt, and Super) from the phone to display `:2` while grabbing the input devices so display `:1` does not receive those inputs while `scripts/forward-to-d2.py` is running.
+* Forward USB-OTG keyboard and mouse input (including Shift, Ctrl, Alt, and Super) from the phone to display `:2` while grabbing the input devices so display `:1` does not receive those inputs while `scripts/debian-chroot/forward-to-d2.py` is running.
 * Route Debian audio over TCP to a PulseAudio server running in Termux (`127.0.0.1:4713`).
 
 ## Hardware and Software Requirements
@@ -21,7 +21,7 @@ This guide documents a way to run a Debian `chroot` environment on a rooted Andr
 | Phone VNC client | AVNC (or any VNC viewer) | Connects to `127.0.0.1:5901` (display `:1`) |
 | Secondary display device (optional) | Another Android device | Any Android device with a VNC viewer should work |
 | Secondary VNC client | AVNC (or any VNC viewer) | Connects to `<phone-IP>:5902` (display `:2`) |
-| Input forwarding tools | `python3-evdev` and `xdotool` | Used by `scripts/forward-to-d2.py` |
+| Input forwarding tools | `python3-evdev` and `xdotool` | Used by `scripts/debian-chroot/forward-to-d2.py` |
 
 ## VNC Viewer
 
@@ -33,20 +33,21 @@ This guide uses [AVNC](https://github.com/gujjwal00/avnc) as the VNC viewer exam
 ## Known Limitations
 
 * **No true single-server extended desktop with `xrandr --right-of`:** `Xtigervnc` exposes a single output (`VNC-0`) per server instance. Display `:1` and display `:2` are two separate X servers rather than two monitor outputs on one unified desktop. A true single extended desktop would require an approach such as `Xorg` with `xf86-video-dummy` or a similar setup.
-* **Subprocess lag on fast mouse movement:** `scripts/forward-to-d2.py` invokes `xdotool` per event, which can lag during fast mouse movement.
+* **Subprocess lag on fast mouse movement:** `scripts/debian-chroot/forward-to-d2.py` invokes `xdotool` per event, which can lag during fast mouse movement.
 
 ## Quick Start
 
 1. Prepare a rooted Android phone with Termux installed and a Debian rootfs at `/data/local/debian-chroot`. Download a rootfs from the [Linux Containers image index](https://images.linuxcontainers.org/images/debian/bookworm/arm64/default/) (pick the newest date folder, since there is no stable `current` URL), then extract it (see `docs/01-prerequisites.md` and `docs/02-chroot-setup.md`).
-2. Copy `scripts/start-debian.sh` to `~/start-debian.sh` in Termux and make it executable with `chmod +x ~/start-debian.sh`.
-3. Run `~/start-debian.sh` in Termux to remount `/data` with `suid`, set up bind mounts, and enter the Debian `chroot`.
-4. Inside Debian, configure XFCE and TigerVNC with your VNC password (see `docs/03-vnc-desktop.md`).
-5. Copy `scripts/vnc-dual-init.sh` and `scripts/on-tab` into `/usr/local/bin/` inside Debian and run `/usr/local/bin/vnc-dual-init.sh` to start `:1` (`1280x720`, `127.0.0.1:5901`) and `:2` (`1024x600`, `<phone-IP>:5902`).
-6. Connect AVNC on the phone to `127.0.0.1:5901` for display `:1`.
-7. Connect AVNC on the secondary device to `<phone-IP>:5902` for display `:2` (see `docs/04-tablet-second-screen.md`).
-8. Install `python3-evdev` and `xdotool` inside Debian and copy `scripts/forward-to-d2.py` to `/usr/local/bin/forward-to-d2.py`.
-9. Plug your keyboard and mouse into the phone (OTG) and run `forward-to-d2.py` (see `docs/06-input-forwarding.md` and `docs/07-troubleshooting.md` for `sudo` and `XAUTHORITY` details).
-10. Stop forwarding from the Termux tty with `pkill -TERM -f forward-to-d2.py` (or `su -c 'pkill -TERM -f forward-to-d2.py'`), or unplug the input devices / kill Termux / reboot if needed.
+2. Clone this repository in Termux with `git clone https://github.com/KhaledMahfouz5/termux-debian-chroot.git ~/termux-debian-chroot` and install the scripts (see `docs/08-installing-scripts.md`).
+3. Copy `scripts/termux/start-debian.sh` from your clone to `~/start-debian.sh` in Termux and make it executable with `chmod +x ~/start-debian.sh`.
+4. Run `~/start-debian.sh` in Termux to remount `/data` with `suid`, set up bind mounts, and enter the Debian `chroot`.
+5. Inside Debian, configure XFCE and TigerVNC with your VNC password (see `docs/03-vnc-desktop.md`).
+6. Install `scripts/debian-chroot/vnc-dual-init.sh` and `scripts/debian-chroot/on-display-2.sh` from your clone into `/usr/local/bin/` inside Debian (see `docs/08-installing-scripts.md`) and run `/usr/local/bin/vnc-dual-init.sh` to start `:1` (`1280x720`, `127.0.0.1:5901`) and `:2` (`1024x600`, `<phone-IP>:5902`).
+7. Connect AVNC on the phone to `127.0.0.1:5901` for display `:1`.
+8. Connect AVNC on the secondary device to `<phone-IP>:5902` for display `:2` (see `docs/04-tablet-second-screen.md`).
+9. Install `python3-evdev` and `xdotool` inside Debian and install `scripts/debian-chroot/forward-to-d2.py` from your clone into `/usr/local/bin/forward-to-d2.py`.
+10. Plug your keyboard and mouse into the phone (OTG) and run `forward-to-d2.py` (see `docs/06-input-forwarding.md` and `docs/07-troubleshooting.md` for `sudo` and `XAUTHORITY` details).
+11. Stop forwarding from the Termux tty with `pkill -TERM -f forward-to-d2.py` (or `su -c 'pkill -TERM -f forward-to-d2.py'`), or unplug the input devices / kill Termux / reboot if needed.
 
 ## Documentation
 
@@ -57,6 +58,8 @@ This guide uses [AVNC](https://github.com/gujjwal00/avnc) as the VNC viewer exam
 * [05 - Dual Display and `xrandr`](docs/05-dual-display.md)
 * [06 - Input Forwarding](docs/06-input-forwarding.md)
 * [07 - Troubleshooting](docs/07-troubleshooting.md)
+* [08 - Installing Scripts from This Repository](docs/08-installing-scripts.md)
+* [Scripts (Termux vs Debian chroot)](scripts/README.md)
 
 ## Security Notes
 

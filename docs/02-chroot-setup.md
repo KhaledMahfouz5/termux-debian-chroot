@@ -4,35 +4,17 @@ We run Debian inside `/data/local/debian-chroot` using a startup script in Termu
 
 Note: If you run `~/start-debian.sh` you may see `-bash: cannot set terminal process group ...: Inappropriate ioctl for device` and `-bash: no job control in this shell`. Those are harmless warnings in this non-PTY `chroot` shell.
 
-## Step 1: Create `~/start-debian.sh` in Termux
+## Step 1: Install `~/start-debian.sh` in Termux
 
 * **WHERE:** Termux on the phone.
 * **Command:**
 
 ```bash
-cat << 'EOF' > ~/start-debian.sh
-#!/data/data/com.termux/files/usr/bin/sh
-termux-wake-lock
-su -c '
-mount -o remount,suid /data
-ROOTFS="/data/local/debian-chroot"
-mkdir -p /dev/shm "$ROOTFS/dev/shm" "$ROOTFS/mnt/downloads"
-mountpoint -q /dev/shm || mount -t tmpfs -o size=512M,mode=1777 tmpfs /dev/shm
-mountpoint -q "$ROOTFS/dev" || mount --bind /dev "$ROOTFS/dev"
-mountpoint -q "$ROOTFS/dev/pts" || mount --bind /dev/pts "$ROOTFS/dev/pts"
-mountpoint -q "$ROOTFS/dev/shm" || mount --bind /dev/shm "$ROOTFS/dev/shm"
-mountpoint -q "$ROOTFS/proc" || mount --bind /proc "$ROOTFS/proc"
-mountpoint -q "$ROOTFS/sys" || mount --bind /sys "$ROOTFS/sys"
-mountpoint -q "$ROOTFS/mnt/downloads" || mount --bind /storage/emulated/0/Download "$ROOTFS/mnt/downloads"
-rm -f "$ROOTFS/etc/resolv.conf"
-printf "nameserver 1.1.1.1\n" > "$ROOTFS/etc/resolv.conf"
-chroot "$ROOTFS" /bin/su - root
-'
-EOF
+cp ~/termux-debian-chroot/scripts/termux/start-debian.sh ~/start-debian.sh
 chmod +x ~/start-debian.sh
 ```
 
-* **Expected result:** `~/start-debian.sh` is created and executable (`-rwxr-xr-x`).
+* **Expected result:** `~/start-debian.sh` is installed from the repo and executable (`-rwxr-xr-x`).
 * **If it fails:** See Problem 2 on [07 - Troubleshooting](07-troubleshooting.md).
 
 ## Step 2: Enter the Debian Chroot
